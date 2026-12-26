@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Siti per piccole attività</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:'Lilita One';font-weight:400;font-display:swap;src:url(caratteri/lilita-one-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-weight:400;font-display:swap;src:url(caratteri/nunito-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-weight:600;font-display:swap;src:url(caratteri/nunito-sans-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Nunito Sans';font-weight:800;font-display:swap;src:url(caratteri/nunito-sans-latin-800-normal.woff2) format('woff2')}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b1814);--ink:light-dark(#221d17,#f6efe3);--mut:light-dark(#5d5449,#c5b9a6);--sun:light-dark(#ffcf33,#5a4300);--red:light-dark(#c92a1e,#ff7a66);--gr:light-dark(#14523f,#0f3e30);--line:light-dark(#ddd3c2,#40382c);--card:light-dark(#fff8e3,#262019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:1.08;margin:0}h2{font-size:clamp(30px,4vw,42px)}h3{font-size:23px}p{margin:8px 0}a{color:var(--red)}
+.w{width:min(100% - 32px,1180px);margin-inline:auto}section{padding:48px 0}[hidden]{display:none!important}
+.b,button.b{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:8px;background:light-dark(#c92a1e,#e0402f);color:#fff;font:800 17px "Nunito Sans",sans-serif;text-decoration:none;cursor:pointer}
+.b.v{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}:focus-visible{outline:3px solid var(--red);outline-offset:3px}html{scroll-padding-top:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--sun)}nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:12px 0}nav b{font:400 27px "Lilita One";margin-right:auto}nav a{color:var(--ink);font-weight:800;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.hero{padding:22px 0 24px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px 40px;align-items:end}h1{font-size:clamp(38px,5.6vw,62px)}.hero p{font-size:19px;margin:0 0 6px}
+.via{display:flex;overflow-x:auto;scroll-snap-type:x proximity;gap:0;border-bottom:16px solid #8d8375;background:var(--sun)}
+.neg{flex:1 0 190px;scroll-snap-align:start;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:#221d17;display:block;text-align:center}
+.neg svg{display:block;width:100%;height:auto}.neg[aria-pressed=true] .luce{fill:#fff3b0}.neg:hover .luce{fill:#fff3b0}.neg:focus-visible{outline-offset:-4px}
+.neg text{font:400 17px "Lilita One";fill:#fff}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="top"><nav class="w"><b>Nome da scegliere</b><a href="#prezzi">Prezzi</a><a href="#come">Come funziona</a><a href="#preventivo">Preventivo</a></nav>
+<div class="w hero"><h1>Il sito per la tua attività, già con dominio e posta</h1><p>Scegli una vetrina che ti somiglia, aggiungi quello che ti serve e chiedi il preventivo. Da 390 € il primo anno.</p></div>
+<div class="via" id="via" role="group" aria-label="Scegli una vetrina di esempio"></div></header>
+
+<style>
+.ante{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:36px;align-items:center}
+.fin{border-radius:12px;overflow:hidden;border:3px solid #221d17;background:#fff;color:#221d17}.bar{background:#221d17;color:#fff;font-size:14px;padding:8px 14px;overflow-wrap:anywhere}
+.sito{min-height:330px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.sito .t{padding:26px 24px}.sito h3{font-size:34px}.sito .cta{display:inline-block;margin-top:12px;padding:9px 16px;border-radius:6px;font-weight:800;color:#fff}.sito svg{width:100%;height:100%;min-height:190px}
+.voci{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;border-top:1px solid #0002}.voci li{flex:1 1 150px;padding:12px 16px;font-size:15px}.voci b{display:block}
+@media(max-width:820px){.ante,.sito{grid-template-columns:minmax(0,1fr)}.ante{gap:20px}}
+</style>
+<section id="anteprima"><div class="w ante"><div class="fin" id="fin" aria-live="polite"></div>
+<div><h2 id="atit"></h2><p id="atxt"></p><p><a class="b" href="#preventivo" id="voglio">Partiamo da questa</a></p><p style="color:var(--mut);font-size:15px">Attività di esempio inventate. Colori, testi e foto diventano i tuoi.</p></div></div></section>
+
+<style>
+#prezzi{background:var(--card)}.pz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}.pz article{background:var(--bg);border-radius:12px;padding:24px;display:flex;flex-direction:column}.pz .n{font:400 46px/1 "Lilita One";margin:10px 0 0}.pz ul{padding-left:20px;flex:1}.pz .si{background:var(--gr);color:#fff}
+@media(max-width:820px){.pz{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="prezzi"><div class="w"><h2>Tre formule, prezzi chiari</h2><div class="pz">
+<article class="si"><h3>Essenziale</h3><p class="n">390 €</p><p>primo anno, poi 180 € l’anno</p><ul><li>Una pagina curata, leggibile dal telefono</li><li>Dominio intestato a te</li><li>1 casella, tipo info@tuonome.it</li><li>Modulo contatti e mappa</li></ul><button class="b" type="button" data-p="ess">Scegli Essenziale</button></article>
+<article><h3>Vetrina</h3><p class="n">690 €</p><p>primo anno, poi 290 € l’anno</p><ul><li>Fino a 5 pagine</li><li>Dominio intestato a te</li><li>3 caselle di posta</li><li>Scheda Google sistemata</li></ul><button class="b v" type="button" data-p="vet">Scegli Vetrina</button></article>
+<article><h3>Su misura</h3><p class="n">Parliamone</p><p>preventivo dopo una chiamata</p><ul><li>Prenotazioni online</li><li>Più lingue</li><li>Negozio online</li><li>Rifacimento di un sito esistente</li></ul><button class="b v" type="button" data-p="mis">Raccontami cosa serve</button></article>
+</div></div></section>
+
+<style>
+.passi{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.passi li{border-top:6px solid var(--red);padding-top:12px}
+@media(max-width:820px){.passi{grid-template-columns:1fr 1fr}}@media(max-width:480px){.passi{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="come"><div class="w"><h2>Dalla richiesta al sito online</h2><ol class="passi">
+<li><h3>Mi scrivi</h3><p>Scegli formula e aggiunte qui sotto. Ti rispondo entro un giorno lavorativo.</p></li>
+<li><h3>Preventivo</h3><p>Prezzo preciso, tempi e cosa è incluso. Se confermi, versi metà come acconto.</p></li>
+<li><h3>Bozza</h3><p>Mi mandi logo, testi e foto. Vedi la bozza e hai due giri di correzioni.</p></li>
+<li><h3>Online</h3><p>Saldo, dominio collegato, posta pronta sul telefono. Ti mostro come usarla.</p></li></ol></div></section>
+
+<style>
+#preventivo{background:var(--sun)}form{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:30px;margin-top:22px;align-items:start}fieldset{border:0;margin:0 0 20px;padding:0}legend{font:400 23px "Lilita One";padding:0;margin-bottom:8px}
+.op{display:flex;gap:12px;align-items:center;min-height:48px;padding:8px 14px;background:var(--bg);border-radius:8px;margin-bottom:6px;cursor:pointer}.op input{width:22px;height:22px;flex:none;accent-color:#c92a1e}.op span{flex:1}.op b{white-space:nowrap}
+.campi{display:grid;grid-template-columns:1fr 1fr;gap:12px}.campi label{font-weight:800;font-size:16px}.campi .l{grid-column:1/-1}.campi input,.campi textarea{display:block;width:100%;font:16px "Nunito Sans",sans-serif;padding:12px;border:2px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
+.conto{background:var(--gr);color:#fff;border-radius:12px;padding:22px;position:sticky;top:12px}.conto .n{font:400 50px/1 "Lilita One";margin:6px 0}.conto ul{padding-left:20px;margin:10px 0}.conto button{width:100%;margin-top:8px}.conto .b.v{color:#fff;box-shadow:inset 0 0 0 2px #fff}
+#mail{white-space:pre-wrap;background:var(--bg);color:var(--ink);padding:14px;border-radius:8px;font:15px/1.5 "Nunito Sans",sans-serif;overflow-wrap:anywhere;margin:12px 0 0}.conto a{color:#fff;font-weight:800}
+@media(max-width:820px){form{grid-template-columns:minmax(0,1fr)}.conto{position:static}}@media(max-width:480px){.campi{grid-template-columns:minmax(0,1fr)}}
+footer{padding:26px 0;color:var(--mut);font-size:15px}
+</style>
+<section id="preventivo"><div class="w"><h2>Componi la tua richiesta</h2>
+<form id="f"><div>
+<fieldset><legend>Formula</legend>
+<label class="op"><input type="radio" name="p" id="p-ess" value="ess" checked><span>Essenziale: una pagina, dominio, 1 casella</span><b>390 €</b></label>
+<label class="op"><input type="radio" name="p" id="p-vet" value="vet"><span>Vetrina: fino a 5 pagine, 3 caselle, scheda Google</span><b>690 €</b></label>
+<label class="op"><input type="radio" name="p" id="p-mis" value="mis"><span>Su misura</span><b>da definire</b></label></fieldset>
+<fieldset id="agg"><legend>Aggiunte</legend></fieldset>
+<fieldset><legend>Tu e la tua attività</legend><div class="campi">
+<label for="nome">Nome<input id="nome" autocomplete="name" required></label>
+<label for="email">Email<input id="email" type="email" autocomplete="email" required></label>
+<label for="att">Attività e città<input id="att" required></label>
+<label for="dom">Hai già un dominio o un sito?<input id="dom" placeholder="Lascia vuoto se non ce l’hai"></label>
+<label for="msg" class="l">Cosa dovrebbe fare chi visita il sito?<textarea id="msg" rows="3" placeholder="Chiamare, prenotare, scoprire gli orari…"></textarea></label></div></fieldset>
+</div>
+<aside class="conto" aria-live="polite"><h3>La tua stima</h3><p class="n" id="tot"></p><p id="rin"></p><ul id="lista"></ul>
+<button class="b" type="submit">Prepara la richiesta</button>
+<div id="esito" hidden><p id="stato"></p><pre id="mail"></pre><button class="b v" type="button" id="copia">Copia il testo</button><p><a id="apri" href="#">Apri nella tua posta</a> oppure scrivi a hello@mrclaus.xyz</p></div>
+</aside></form></div></section>
+<footer class="w"><p>Bozza, nome da scegliere: il servizio non è ancora attivo. Prima della pubblicazione servono: titolare e partita IVA, informativa privacy, condizioni di vendita, invio reale del modulo. I prezzi sono una proposta e vanno indicati con l’eventuale IVA.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const D={
+trattoria:{n:'Trattoria',c:'#b3261e',u:'www.tuonome.it',h:'Da Nina',s:'Cucina di casa, dal 1987. Oggi: pasta al forno e verdure dell’orto.',b:'Prenota un tavolo',v:[['Menu','Cambia ogni giorno'],['Orari','Mar-dom, 12-15 e 19-23'],['Dove','Via dei Mille 12']],x:'Il menu sempre aggiornato, il telefono a portata di pollice e la mappa per arrivare.',
+ i:'<circle cx="100" cy="92" r="62" fill="#fff"/><circle cx="100" cy="92" r="44" fill="#ffe2a8"/><path d="M70 92c8-24 22-24 30 0s22 24 30 0M74 104c8-20 20-20 27 0s18 18 25 0" stroke="#e0a030" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="92" cy="82" r="9" fill="#d9372b"/><circle cx="112" cy="100" r="8" fill="#d9372b"/><path d="M100 74q14-12 20 2q-12 8-20-2" fill="#3c8c46"/>'},
+barbiere:{n:'Barbiere',c:'#1f4e79',u:'www.tuonome.it',h:'Barberia Corso',s:'Taglio, barba e due chiacchiere. Senza fretta.',b:'Chiama ora',v:[['Taglio','22 €'],['Barba','15 €'],['Orari','Mar-sab, 9-19']],x:'Listino chiaro, foto dei tagli e un tasto per chiamare. Le prenotazioni online si aggiungono dopo.',
+ i:'<rect x="78" y="34" width="44" height="116" rx="8" fill="#fff"/><g stroke-width="13"><path d="M78 66l44-26M78 122l44-26" stroke="#d9372b"/><path d="M78 94l44-26M78 150l44-26" stroke="#2b6cb0"/></g><rect x="70" y="24" width="60" height="16" rx="6" fill="#dfe6ee"/><rect x="70" y="146" width="60" height="16" rx="6" fill="#dfe6ee"/>'},
+beb:{n:'B&B',c:'#2f6f5e',u:'www.tuonome.it',h:'La casa sul tufo',s:'Tre camere, colazione in terrazza, il mare a dieci minuti.',b:'Chiedi disponibilità',v:[['Camere','Da 70 € a notte'],['Colazione','Fatta in casa'],['Arrivo','Dalle 15']],x:'Foto grandi, camere con prezzi e una richiesta diretta, senza passare dai portali.',
+ i:'<circle cx="150" cy="48" r="20" fill="#ffd166"/><path d="M36 100l64-48 64 48z" fill="#c8553d"/><rect x="50" y="98" width="100" height="58" fill="#fff4de"/><rect x="90" y="118" width="22" height="38" rx="11" fill="#2f6f5e"/><rect x="62" y="110" width="18" height="18" fill="#7cc4d8"/><rect x="122" y="110" width="18" height="18" fill="#7cc4d8"/>'},
+idraulico:{n:'Idraulico',c:'#0e6ba8',u:'www.tuonome.it',h:'Rinaldi Idraulica',s:'Perdite, caldaie e bagni nuovi. Rispondo anche il sabato.',b:'Chiama per un’urgenza',v:[['Urgenze','In giornata, se possibile'],['Zona','Città e provincia'],['Preventivi','Gratuiti']],x:'Una pagina basta: cosa fai, dove arrivi, quanto ci metti e un numero grande.',
+ i:'<path d="M50 70h64q24 0 24 24v22" stroke="#cdd9e3" stroke-width="24" fill="none"/><rect x="38" y="52" width="16" height="36" rx="4" fill="#8fa6b8"/><rect x="120" y="112" width="36" height="16" rx="4" fill="#8fa6b8"/><path d="M80 34h28M94 34v26" stroke="#e5533d" stroke-width="10" stroke-linecap="round"/><path d="M138 136q14 18 0 26q-14-8 0-26" fill="#7fd0f5"/>'},
+fioraio:{n:'Fiori',c:'#a8326e',u:'www.tuonome.it',h:'Fiori Franca',s:'Mazzi del giorno, matrimoni e consegne in centro.',b:'Ordina un mazzo',v:[['Oggi','Ranuncoli e tulipani'],['Consegna','Entro le 18'],['Cerimonie','Su appuntamento']],x:'La vetrina cambia con le stagioni: carichi una foto e il sito si aggiorna.',
+ i:'<path d="M100 152C96 120 78 104 66 84M100 152V74M100 152c4-32 22-48 34-68" stroke="#3c8c46" stroke-width="5" fill="none"/><g fill="#ff8fb8"><circle cx="66" cy="74" r="18"/><circle cx="134" cy="74" r="18"/></g><circle cx="100" cy="56" r="21" fill="#ffd166"/><g fill="#a8326e"><circle cx="66" cy="74" r="7"/><circle cx="134" cy="74" r="7"/><circle cx="100" cy="56" r="8"/></g><path d="M78 124h44l-10 40H88z" fill="#fff"/>'},
+studio:{n:'Studio',c:'#4a4063',u:'www.tuonome.it',h:'Studio Bassi',s:'Consulenza del lavoro per artigiani e piccole imprese.',b:'Fissa un colloquio',v:[['Servizi','Paghe e contratti'],['Ricevimento','Lun-ven, 9-13'],['Primo incontro','Su appuntamento']],x:'Sobrio e leggibile: chi sei, di cosa ti occupi e come fissare un incontro.',
+ i:'<rect x="52" y="40" width="82" height="112" rx="5" fill="#fff"/><path d="M66 64h54M66 80h54M66 96h36" stroke="#b9b1cc" stroke-width="6" stroke-linecap="round"/><path d="M96 138l46-54 12 10-46 54-16 5z" fill="#ffb703"/>'}};
+const A=[['google','Scheda Google sistemata',90,0,'vet'],['testi','Testi scritti da me per te',120,0],['menu','Menu o listino con QR code',190,0],['cura','Cura mensile: piccole modifiche',300,300,'','25 € al mese'],['restyling','Ho già un sito da rifare',0,0,'','da valutare'],['preno','Prenotazioni online',0,0,'','da valutare']];
+let sel='trattoria';
+const shop=(k,d)=>`<button type="button" class="neg" id="v-${k}" data-k="${k}" aria-pressed="false" aria-label="Vetrina ${d.n}"><svg viewBox="0 0 200 250" aria-hidden="true"><rect y="14" width="200" height="236" fill="${d.c}"/><rect x="12" y="26" width="176" height="34" rx="4" fill="#221d17"/><text x="100" y="50" text-anchor="middle">${d.n.replace('&','&amp;')}</text><path d="M4 66h192l4 30H0z" fill="#fff"/>${[0,2,4,6].map(i=>`<path d="M${4+i*27.4} 66h27.4l${(i-3)*1.1} 30h-28.6z" fill="${d.c}"/>`).join('')}<rect class="luce" x="14" y="104" width="122" height="112" fill="#f3ead6"/><g transform="translate(-15 82) scale(.9)">${d.i}</g><rect x="146" y="104" width="42" height="146" fill="#221d17"/><rect class="luce" x="152" y="112" width="30" height="74" fill="#f3ead6"/><circle cx="153" cy="204" r="3.5" fill="#ffcf33"/><rect y="238" width="146" height="12" fill="#0003"/></svg></button>`;
+$('via').innerHTML=Object.entries(D).map(([k,d])=>shop(k,d)).join('');
+$('agg').insertAdjacentHTML('beforeend',A.map(a=>`<label class="op" id="l-${a[0]}"><input type="checkbox" id="a-${a[0]}"><span>${a[1]}</span><b>${a[5]||a[2]+' €'}</b></label>`).join(''));
+const show=()=>{const d=D[sel];document.querySelectorAll('.neg').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k==sel));
+ $('fin').innerHTML=`<div class="bar">${d.u}</div><div class="sito"><div class="t"><h3 style="color:${d.c}">${d.h}</h3><p>${d.s}</p><span class="cta" style="background:${d.c}">${d.b}</span></div><svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice" style="background:${d.c}" aria-hidden="true">${d.i}</svg></div><ul class="voci">${d.v.map(v=>`<li><b>${v[0]}</b>${v[1]}</li>`).join('')}</ul>`;
+ $('atit').textContent=d.n=='B&B'?'Per un B&B':'Vetrina '+d.n.toLowerCase();$('atxt').textContent=d.x};
+const plan=()=>document.querySelector('[name=p]:checked').value,N={ess:'Essenziale',vet:'Vetrina',mis:'Su misura'};
+const calc=()=>{const p=plan();let t={ess:390,vet:690,mis:0}[p],r={ess:180,vet:290,mis:0}[p],L=[N[p]],q=p=='mis';
+ $('l-google').hidden=p=='vet';
+ A.forEach(a=>{if($('a-'+a[0]).checked&&a[4]!=p){t+=a[2];r+=a[3];L.push(a[1]);if(a[5]=='da valutare')q=true}});
+ $('tot').textContent=p=='mis'?'Da definire':(q?'da ':'')+t+' €';$('rin').textContent=p=='mis'?'Ti rispondo con un prezzo preciso.':`primo anno, poi ${r} € l’anno se rinnovi`;
+ $('lista').innerHTML=L.map(x=>`<li>${x}</li>`).join('');return{L,tot:$('tot').textContent,r:p=='mis'?'da definire':r+' €'}};
+$('via').addEventListener('click',e=>{const b=e.target.closest('.neg');if(b){sel=b.dataset.k;show()}});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{$('p-'+b.dataset.p).checked=true;calc();$('preventivo').scrollIntoView()}));
+$('f').addEventListener('change',()=>{calc();$('esito').hidden=true});
+$('f').addEventListener('submit',e=>{e.preventDefault();const c=calc(),v=i=>$(i).value.trim();
+ const s=`Richiesta sito: ${v('att')}`,t=`Ciao, sono ${v('nome')} (${v('email')}).\n\nAttività: ${v('att')}\nVetrina di partenza: ${D[sel].n}\nFormula e aggiunte: ${c.L.join(', ')}\nStima: ${c.tot} il primo anno, rinnovo ${c.r}\nDominio o sito attuale: ${v('dom')||'non ancora'}\nObiettivo: ${v('msg')||'da definire insieme'}\n\nAspetto il preventivo, grazie.`;
+ $('mail').textContent=t;$('apri').href=`mailto:hello@mrclaus.xyz?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(t)}`;$('stato').textContent='Pronta. Non è ancora stata inviata: copiala o aprila nella tua posta.';$('esito').hidden=false});
+$('copia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('stato').textContent='Testo copiato.'}catch{$('stato').textContent='Copia non riuscita: seleziona il testo qui sotto.'}});
+show();calc();
+}
+</script>
+</body></html>
