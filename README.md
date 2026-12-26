@@ -9,7 +9,7 @@ La pagina è un solo file, `index.html`. Ha `noindex` finché resta una bozza.
 ## Prima di andare online
 
 - [x] Scegliere nome e dominio
-- [ ] Impostare i DNS su Regery e attivare GitHub Pages con HTTPS
+- [ ] Pubblicare su un hosting che ammette siti commerciali (non GitHub Pages) e collegare il dominio
 - [ ] Creare la casella info@paginettaweb.it e sostituire hello@mrclaus.xyz nella pagina
 - [ ] Collegare l'invio reale del modulo (ora prepara solo il testo della mail)
 - [ ] Aggiungere titolare, partita IVA, privacy e condizioni
