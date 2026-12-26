@@ -95,10 +95,11 @@ footer{padding:26px 0;color:var(--mut);font-size:15px}
 <label for="msg" class="l">Cosa dovrebbe fare chi visita il sito?<textarea id="msg" rows="3" placeholder="Chiamare, prenotare, scoprire gli orari…"></textarea></label></div></fieldset>
 </div>
 <aside class="conto" aria-live="polite"><h3>La tua stima</h3><p class="n" id="tot"></p><p id="rin"></p><ul id="lista"></ul>
-<button class="b" type="submit">Prepara la richiesta</button>
-<div id="esito" hidden><p id="stato"></p><pre id="mail"></pre><button class="b v" type="button" id="copia">Copia il testo</button><p><a id="apri" href="#">Apri nella tua posta</a> oppure scrivi a hello@mrclaus.xyz</p></div>
+<input id="sito_web" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+<button class="b" type="submit" id="invia">Invia la richiesta</button><p style="font-size:15px">Nessun impegno: ti rispondo con un preventivo. Uso i dati solo per questo, come spiego nella <a href="privacy.html">privacy</a>.</p>
+<div id="esito" hidden><p id="stato" role="status"></p><div id="riserva" hidden><pre id="mail"></pre><button class="b v" type="button" id="copia">Copia il testo</button><p><a id="apri" href="#">Apri nella tua posta</a> oppure scrivi a info@paginettaweb.it</p></div></div>
 </aside></form></div></section>
-<footer class="w"><p>Bozza: il servizio non è ancora attivo. Prima della pubblicazione servono: titolare e partita IVA, informativa privacy, condizioni di vendita, invio reale del modulo. I prezzi sono una proposta e vanno indicati con l’eventuale IVA.</p></footer>
+<footer class="w"><p>Paginetta è un servizio di Claudio Stoduto. <a href="mailto:info@paginettaweb.it">info@paginettaweb.it</a></p><p><a href="privacy.html">Privacy</a> · <a href="condizioni.html">Condizioni</a></p></footer>
 
 <script>
 {
@@ -133,9 +134,12 @@ const calc=()=>{const p=plan();let t={ess:390,vet:690,mis:0}[p],r={ess:180,vet:2
 $('via').addEventListener('click',e=>{const b=e.target.closest('.neg');if(b){sel=b.dataset.k;show()}});
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{$('p-'+b.dataset.p).checked=true;calc();$('preventivo').scrollIntoView()}));
 $('f').addEventListener('change',()=>{calc();$('esito').hidden=true});
-$('f').addEventListener('submit',e=>{e.preventDefault();const c=calc(),v=i=>$(i).value.trim();
+$('f').addEventListener('submit',async e=>{e.preventDefault();const c=calc(),v=i=>$(i).value.trim();
  const s=`Richiesta sito: ${v('att')}`,t=`Ciao, sono ${v('nome')} (${v('email')}).\n\nAttività: ${v('att')}\nVetrina di partenza: ${D[sel].n}\nFormula e aggiunte: ${c.L.join(', ')}\nStima: ${c.tot} il primo anno, rinnovo ${c.r}\nDominio o sito attuale: ${v('dom')||'non ancora'}\nObiettivo: ${v('msg')||'da definire insieme'}\n\nAspetto il preventivo, grazie.`;
- $('mail').textContent=t;$('apri').href=`mailto:hello@mrclaus.xyz?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(t)}`;$('stato').textContent='Pronta. Non è ancora stata inviata: copiala o aprila nella tua posta.';$('esito').hidden=false});
+ $('mail').textContent=t;$('apri').href=`mailto:info@paginettaweb.it?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(t)}`;const B=$('invia');if(B.disabled)return;B.disabled=true;B.textContent='Invio in corso…';let ok=false;
+ try{const x=await fetch('/api/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nome:v('nome'),email:v('email'),attivita:v('att'),dominio:v('dom'),obiettivo:v('msg'),vetrina:D[sel].n,formula:c.L.join(', '),stima:`${c.tot} il primo anno, rinnovo ${c.r}`,sito_web:v('sito_web')})});ok=x.ok&&(await x.json()).ok===true}catch{}
+ B.disabled=false;B.textContent='Invia la richiesta';$('riserva').hidden=ok;
+ $('stato').textContent=ok?'Richiesta inviata, grazie. Ti rispondo entro un giorno lavorativo.':'L’invio non è riuscito. Il testo è qui sotto: copialo o aprilo nella tua posta.';$('esito').hidden=false;if(ok)$('f').reset(),calc()});
 $('copia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('stato').textContent='Testo copiato.'}catch{$('stato').textContent='Copia non riuscita: seleziona il testo qui sotto.'}});
 show();calc();
 }
