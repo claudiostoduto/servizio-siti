@@ -136,10 +136,10 @@ document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>
 $('f').addEventListener('change',()=>{calc();$('esito').hidden=true});
 $('f').addEventListener('submit',async e=>{e.preventDefault();const c=calc(),v=i=>$(i).value.trim();
  const s=`Richiesta sito: ${v('att')}`,t=`Ciao, sono ${v('nome')} (${v('email')}).\n\nAttività: ${v('att')}\nVetrina di partenza: ${D[sel].n}\nFormula e aggiunte: ${c.L.join(', ')}\nStima: ${c.tot} il primo anno, rinnovo ${c.r}\nDominio o sito attuale: ${v('dom')||'non ancora'}\nObiettivo: ${v('msg')||'da definire insieme'}\n\nAspetto il preventivo, grazie.`;
- $('mail').textContent=t;$('apri').href=`mailto:info@paginettaweb.it?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(t)}`;const B=$('invia');if(B.disabled)return;B.disabled=true;B.textContent='Invio in corso…';let ok=false;
- try{const x=await fetch('/api/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nome:v('nome'),email:v('email'),attivita:v('att'),dominio:v('dom'),obiettivo:v('msg'),vetrina:D[sel].n,formula:c.L.join(', '),stima:`${c.tot} il primo anno, rinnovo ${c.r}`,sito_web:v('sito_web')})});ok=x.ok&&(await x.json()).ok===true}catch{}
+ $('mail').textContent=t;$('apri').href=`mailto:info@paginettaweb.it?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(t)}`;const B=$('invia');if(B.disabled)return;B.disabled=true;B.textContent='Invio in corso…';let ok=false,cod='RETE';
+ try{const x=await fetch('/api/richiesta',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({nome:v('nome'),email:v('email'),attivita:v('att'),dominio:v('dom'),obiettivo:v('msg'),vetrina:D[sel].n,formula:c.L.join(', '),stima:`${c.tot} il primo anno, rinnovo ${c.r}`,sito_web:v('sito_web')})});const j=await x.json();ok=x.ok&&j.ok===true;cod=j.errore||x.status}catch{}
  B.disabled=false;B.textContent='Invia la richiesta';$('riserva').hidden=ok;
- $('stato').textContent=ok?'Richiesta inviata, grazie. Ti rispondo entro un giorno lavorativo.':'L’invio non è riuscito. Il testo è qui sotto: copialo o aprilo nella tua posta.';$('esito').hidden=false;if(ok)$('f').reset(),calc()});
+ $('stato').textContent=ok?'Richiesta inviata, grazie. Ti rispondo entro un giorno lavorativo.':'L’invio non è riuscito. Il testo è qui sotto: copialo o aprilo nella tua posta. (Codice: '+cod+')';$('esito').hidden=false;if(ok)$('f').reset(),calc()});
 $('copia').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('mail').textContent);$('stato').textContent='Testo copiato.'}catch{$('stato').textContent='Copia non riuscita: seleziona il testo qui sotto.'}});
 show();calc();
 }

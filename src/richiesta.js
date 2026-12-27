@@ -25,17 +25,19 @@ export async function richiesta(request, env) {
   if (!d.nome || !d.attivita || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(d.email))
     return risposta(400, { ok: false, errore: 'campi' });
 
-  if (!env.EMAIL || !env.DESTINATARIO)
-    return risposta(503, { ok: false, errore: 'configurazione' });
+  const destinatario = String(env.DESTINATARIO || '').trim();
+  if (!env.EMAIL || !destinatario)
+    return risposta(503, { ok: false, errore: 'DESTINATARIO_MANCANTE' });
 
   const testo = [`Nome: ${d.nome}`, `Email: ${d.email}`, `Attività: ${d.attivita}`, `Vetrina di partenza: ${d.vetrina}`,
     `Formula e aggiunte: ${d.formula}`, `Stima mostrata: ${d.stima}`, `Dominio o sito attuale: ${d.dominio || 'non ancora'}`,
     '', 'Obiettivo:', d.obiettivo || 'da definire insieme'].join('\n');
 
+  let codice = 'INVIO';
   try {
-    await env.EMAIL.send({ from: { email: MITTENTE, name: 'Modulo Paginetta' }, to: env.DESTINATARIO,
+    await env.EMAIL.send({ from: { email: MITTENTE, name: 'Modulo Paginetta' }, to: destinatario,
       replyTo: d.email, subject: `Richiesta sito: ${d.attivita}`, text: testo });
     return risposta(200, { ok: true });
-  } catch (e) { console.error('Invio non riuscito', e.code || '', e.message); }
-  return risposta(502, { ok: false, errore: 'invio' });
+  } catch (e) { codice = e.code || e.name || codice; console.error('Invio non riuscito', e.code || '', e.message); }
+  return risposta(502, { ok: false, errore: codice });
 }
