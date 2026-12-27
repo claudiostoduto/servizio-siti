@@ -32,7 +32,7 @@ Non serve nessun token. Non scrivere la casella personale in questa repository: 
 - [x] Nome, dominio, modulo, privacy e condizioni
 - [x] Dominio attivo e collegato al progetto Cloudflare
 - [x] Posta attivata
-- [ ] Una richiesta di prova ricevuta dal modulo
+- [x] Una richiesta di prova ricevuta dal modulo
 - [ ] Inquadramento fiscale confermato; con partita IVA, aggiungerla nel piede insieme all'indirizzo
 - [ ] Privacy e condizioni rilette da un professionista
 - [ ] Togliere `noindex` da `public/index.html`
