@@ -35,4 +35,4 @@ Non serve nessun token. Non scrivere la casella personale in questa repository: 
 - [x] Una richiesta di prova ricevuta dal modulo
 - [ ] Inquadramento fiscale confermato; con partita IVA, aggiungerla nel piede insieme all'indirizzo
 - [ ] Privacy e condizioni rilette da un professionista
-- [ ] Togliere `noindex` da `public/index.html`
+- [x] Sito aperto ai motori di ricerca (27 dicembre 2026)
