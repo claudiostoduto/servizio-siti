@@ -1,0 +1,9 @@
+{
+  "name": "servizio-siti",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  // Conserva le variabili impostate dal pannello di Cloudflare.
+  "keep_vars": true,
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public" }
+}

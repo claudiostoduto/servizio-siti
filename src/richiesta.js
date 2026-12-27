@@ -1,10 +1,10 @@
 // Riceve il modulo di Paginetta e lo inoltra per posta con Cloudflare Email Sending.
-// Variabili del progetto Pages: CF_ACCOUNT_ID, CF_EMAIL_TOKEN (segreto), MITTENTE, DESTINATARIO.
+// Variabili del progetto: CF_ACCOUNT_ID, CF_EMAIL_TOKEN (segreto), MITTENTE, DESTINATARIO.
 const risposta = (stato, corpo) => new Response(JSON.stringify(corpo), {
   status: stato, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const LIMITI = { nome: 100, email: 200, attivita: 200, dominio: 200, obiettivo: 2000, vetrina: 60, formula: 500, stima: 120 };
 
-export async function onRequestPost({ request, env }) {
+export async function richiesta(request, env) {
   const origine = request.headers.get('origin');
   if (origine !== new URL(request.url).origin) return risposta(403, { ok: false });
   if (Number(request.headers.get('content-length') || 0) > 20000) return risposta(413, { ok: false });
