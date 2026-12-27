@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Paginetta, siti per piccole attività</title>
-<meta name="description" content="Paginetta: siti web per piccole attività, già con dominio e posta. Da 390 € il primo anno.">
+<meta name="description" content="Paginetta: siti web per piccole attività, già con dominio e posta. Da 199 € il primo anno.">
 <link rel="canonical" href="https://paginettaweb.it/">
 <meta property="og:title" content="Paginetta: esisto anch’io">
 <meta property="og:description" content="Siti web per piccole attività, già con dominio e posta.">
@@ -43,7 +43,7 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="top"><nav class="w"><b>Paginetta</b><a href="#prezzi">Prezzi</a><a href="#come">Come funziona</a><a href="#preventivo">Preventivo</a></nav>
-<div class="w hero"><h1>Esisto anch’io</h1><p><b>Il sito per la tua attività, già con dominio e posta.</b> Scegli una vetrina che ti somiglia, aggiungi quello che ti serve e chiedi il preventivo. Da 390 € il primo anno.</p></div>
+<div class="w hero"><h1>Esisto anch’io</h1><p><b>Il sito per la tua attività, già con dominio e posta.</b> Scegli una vetrina che ti somiglia, aggiungi quello che ti serve e chiedi il preventivo. Da 199 € il primo anno.</p></div>
 <div class="via" id="via" role="group" aria-label="Scegli una vetrina di esempio"></div></header>
 
 <style>
@@ -61,8 +61,8 @@ h1,h2,h3{font-family:"Lilita One",Impact,sans-serif;font-weight:400;line-height:
 @media(max-width:820px){.pz{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="prezzi"><div class="w"><h2>Tre formule, prezzi chiari</h2><div class="pz">
-<article class="si"><h3>Essenziale</h3><p class="n">390 €</p><p>primo anno, poi 180 € l’anno</p><ul><li>Una pagina curata, leggibile dal telefono</li><li>Dominio intestato a te</li><li>1 casella, tipo info@tuonome.it</li><li>Modulo contatti e mappa</li></ul><button class="b" type="button" data-p="ess">Scegli Essenziale</button></article>
-<article><h3>Vetrina</h3><p class="n">690 €</p><p>primo anno, poi 290 € l’anno</p><ul><li>Fino a 5 pagine</li><li>Dominio intestato a te</li><li>3 caselle di posta</li><li>Scheda Google sistemata</li></ul><button class="b v" type="button" data-p="vet">Scegli Vetrina</button></article>
+<article class="si"><h3>Essenziale</h3><p class="n">199 €</p><p>primo anno, poi 180 € l’anno</p><ul><li>Una pagina curata, leggibile dal telefono</li><li>Dominio intestato a te</li><li>1 casella, tipo info@tuonome.it</li><li>Modulo contatti e mappa</li></ul><button class="b" type="button" data-p="ess">Scegli Essenziale</button></article>
+<article><h3>Vetrina</h3><p class="n">399 €</p><p>primo anno, poi 290 € l’anno</p><ul><li>Fino a 5 pagine</li><li>Dominio intestato a te</li><li>3 caselle di posta</li><li>Scheda Google sistemata</li></ul><button class="b v" type="button" data-p="vet">Scegli Vetrina</button></article>
 <article><h3>Su misura</h3><p class="n">Parliamone</p><p>preventivo dopo una chiamata</p><ul><li>Prenotazioni online</li><li>Più lingue</li><li>Negozio online</li><li>Rifacimento di un sito esistente</li></ul><button class="b v" type="button" data-p="mis">Raccontami cosa serve</button></article>
 </div></div></section>
 
@@ -88,8 +88,8 @@ footer{padding:26px 0;color:var(--mut);font-size:15px}
 <section id="preventivo"><div class="w"><h2>Componi la tua richiesta</h2>
 <form id="f"><div>
 <fieldset><legend>Formula</legend>
-<label class="op"><input type="radio" name="p" id="p-ess" value="ess" checked><span>Essenziale: una pagina, dominio, 1 casella</span><b>390 €</b></label>
-<label class="op"><input type="radio" name="p" id="p-vet" value="vet"><span>Vetrina: fino a 5 pagine, 3 caselle, scheda Google</span><b>690 €</b></label>
+<label class="op"><input type="radio" name="p" id="p-ess" value="ess" checked><span>Essenziale: una pagina, dominio, 1 casella</span><b>199 €</b></label>
+<label class="op"><input type="radio" name="p" id="p-vet" value="vet"><span>Vetrina: fino a 5 pagine, 3 caselle, scheda Google</span><b>399 €</b></label>
 <label class="op"><input type="radio" name="p" id="p-mis" value="mis"><span>Su misura</span><b>da definire</b></label></fieldset>
 <fieldset id="agg"><legend>Aggiunte</legend></fieldset>
 <fieldset><legend>Tu e la tua attività</legend><div class="campi">
@@ -131,7 +131,7 @@ const show=()=>{const d=D[sel];document.querySelectorAll('.neg').forEach(b=>b.se
  $('fin').innerHTML=`<div class="bar">${d.u}</div><div class="sito"><div class="t"><h3 style="color:${d.c}">${d.h}</h3><p>${d.s}</p><span class="cta" style="background:${d.c}">${d.b}</span></div><svg viewBox="0 0 200 180" preserveAspectRatio="xMidYMid slice" style="background:${d.c}" aria-hidden="true">${d.i}</svg></div><ul class="voci">${d.v.map(v=>`<li><b>${v[0]}</b>${v[1]}</li>`).join('')}</ul>`;
  $('atit').textContent=d.n=='B&B'?'Per un B&B':'Vetrina '+d.n.toLowerCase();$('atxt').textContent=d.x};
 const plan=()=>document.querySelector('[name=p]:checked').value,N={ess:'Essenziale',vet:'Vetrina',mis:'Su misura'};
-const calc=()=>{const p=plan();let t={ess:390,vet:690,mis:0}[p],r={ess:180,vet:290,mis:0}[p],L=[N[p]],q=p=='mis';
+const calc=()=>{const p=plan();let t={ess:199,vet:399,mis:0}[p],r={ess:180,vet:290,mis:0}[p],L=[N[p]],q=p=='mis';
  $('l-google').hidden=p=='vet';
  A.forEach(a=>{if($('a-'+a[0]).checked&&a[4]!=p){t+=a[2];r+=a[3];L.push(a[1]);if(a[5]=='da valutare')q=true}});
  $('tot').textContent=p=='mis'?'Da definire':(q?'da ':'')+t+' €';$('rin').textContent=p=='mis'?'Ti rispondo con un prezzo preciso.':`primo anno, poi ${r} € l’anno se rinnovi`;
