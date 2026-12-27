@@ -1,5 +1,6 @@
-// Riceve il modulo di Paginetta e lo inoltra per posta con Cloudflare Email Sending.
-// Variabili del progetto: CF_ACCOUNT_ID, CF_EMAIL_TOKEN (segreto), MITTENTE, DESTINATARIO.
+// Riceve il modulo di Paginetta e lo manda per posta con il collegamento EMAIL di Cloudflare.
+// DESTINATARIO (segreto del progetto): una casella già verificata in Email Routing.
+const MITTENTE = 'modulo@paginettaweb.it';
 const risposta = (stato, corpo) => new Response(JSON.stringify(corpo), {
   status: stato, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' } });
 const LIMITI = { nome: 100, email: 200, attivita: 200, dominio: 200, obiettivo: 2000, vetrina: 60, formula: 500, stima: 120 };
@@ -24,7 +25,7 @@ export async function richiesta(request, env) {
   if (!d.nome || !d.attivita || !/^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/.test(d.email))
     return risposta(400, { ok: false, errore: 'campi' });
 
-  if (!env.CF_ACCOUNT_ID || !env.CF_EMAIL_TOKEN || !env.MITTENTE || !env.DESTINATARIO)
+  if (!env.EMAIL || !env.DESTINATARIO)
     return risposta(503, { ok: false, errore: 'configurazione' });
 
   const testo = [`Nome: ${d.nome}`, `Email: ${d.email}`, `Attività: ${d.attivita}`, `Vetrina di partenza: ${d.vetrina}`,
@@ -32,16 +33,9 @@ export async function richiesta(request, env) {
     '', 'Obiettivo:', d.obiettivo || 'da definire insieme'].join('\n');
 
   try {
-    const r = await fetch(`https://api.cloudflare.com/client/v4/accounts/${env.CF_ACCOUNT_ID}/email/sending/send`, {
-      method: 'POST',
-      headers: { authorization: `Bearer ${env.CF_EMAIL_TOKEN}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ from: { address: env.MITTENTE, name: 'Modulo Paginetta' }, to: env.DESTINATARIO,
-        reply_to: d.email, subject: `Richiesta sito: ${d.attivita}`, text: testo }) });
-    const j = await r.json();
-    // Un indirizzo respinto può tornare con success: true, quindi conta solo la consegna.
-    const consegnata = (j.result?.delivered?.length || 0) + (j.result?.queued?.length || 0) > 0;
-    if (r.ok && j.success && consegnata) return risposta(200, { ok: true });
-    console.error('Invio non riuscito', r.status, JSON.stringify(j.errors || []));
-  } catch (e) { console.error('Invio non riuscito', e.message); }
+    await env.EMAIL.send({ from: { email: MITTENTE, name: 'Modulo Paginetta' }, to: env.DESTINATARIO,
+      replyTo: d.email, subject: `Richiesta sito: ${d.attivita}`, text: testo });
+    return risposta(200, { ok: true });
+  } catch (e) { console.error('Invio non riuscito', e.code || '', e.message); }
   return risposta(502, { ok: false, errore: 'invio' });
 }

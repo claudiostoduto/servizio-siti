@@ -20,29 +20,19 @@ Ogni modifica su `main` ripubblica il sito.
 
 Se l'invio non riesce, la pagina mostra il testo già pronto da copiare o aprire nella propria posta.
 
-## Attivare la posta
+## Posta
 
-1. **Email Routing** in Cloudflare: crea `info@paginettaweb.it` e inoltrala alla tua casella. Conferma la casella dal messaggio che ricevi.
-2. **Email Sending → Onboard Domain:** aggiungi `modulo.paginettaweb.it`.
-3. Crea un **token API** con il solo permesso Account → Email Sending → Edit.
-4. Nel progetto, **Settings → Variables and Secrets**:
+- `info@paginettaweb.it` è inoltrata con Cloudflare Email Routing.
+- Il modulo spedisce da `modulo@paginettaweb.it` alla casella scritta nel segreto `DESTINATARIO` (progetto → Settings → Variables and Secrets). Deve essere una casella verificata in Email Routing → Destination Addresses.
 
-| Nome | Valore |
-| --- | --- |
-| `CF_ACCOUNT_ID` | ID del tuo account Cloudflare |
-| `CF_EMAIL_TOKEN` | il token, salvato come **segreto** |
-| `MITTENTE` | `richieste@modulo.paginettaweb.it` |
-| `DESTINATARIO` | la casella confermata al punto 1 |
-
-5. Rilancia la pubblicazione: le variabili valgono solo da quella successiva.
-
-Non scrivere mai il token in questa repository: è pubblica.
+Non serve nessun token. Non scrivere la casella personale in questa repository: è pubblica.
 
 ## Prima di accettare clienti
 
 - [x] Nome, dominio, modulo, privacy e condizioni
-- [ ] Dominio attivo e collegato al progetto Cloudflare
-- [ ] Posta attivata e una richiesta di prova ricevuta
+- [x] Dominio attivo e collegato al progetto Cloudflare
+- [x] Posta attivata
+- [ ] Una richiesta di prova ricevuta dal modulo
 - [ ] Inquadramento fiscale confermato; con partita IVA, aggiungerla nel piede insieme all'indirizzo
 - [ ] Privacy e condizioni rilette da un professionista
 - [ ] Togliere `noindex` da `public/index.html`
